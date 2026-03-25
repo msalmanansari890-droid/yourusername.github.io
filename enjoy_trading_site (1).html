@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Enjoy Trading AI Pro</title>
+<style>
+body{margin:0;font-family:Arial;background:url('https://images.unsplash.com/photo-1642790106117-e829e14a795f?q=80&w=1600&auto=format&fit=crop') no-repeat center center fixed;background-size:cover;color:#e5e7eb}
+.overlay{background:rgba(2,6,23,0.9);min-height:100vh}
+header{padding:16px;text-align:center;border-bottom:1px solid #1f2937}
+h1{margin:0}
+.container{max-width:1450px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:20px}
+.card{background:#0f172a;padding:18px;border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+iframe{width:100%;height:580px;border:none;border-radius:14px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:20px}
+select,input,textarea{width:100%;padding:10px;border:none;border-radius:10px;margin-top:8px;background:#020617;color:#fff}
+button{padding:10px 14px;border:none;border-radius:10px;background:#1f2937;color:#fff;cursor:pointer;margin-top:10px}
+.ai{font-size:18px;margin-top:10px}
+footer{text-align:center;padding:20px;border-top:1px solid #1f2937;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="overlay">
+<header>
+<h1>Enjoy Trading AI Pro</h1>
+<p>AI Forex Analysis Dashboard</p>
+</header>
+<div class="container">
+<div class="grid">
+<div class="card">
+<h2>Professional Chart</h2>
+<select id="pair" onchange="changePair()">
+<option value="FX:EURUSD">EURUSD</option>
+<option value="FX:GBPUSD">GBPUSD</option>
+<option value="FX:USDJPY">USDJPY</option>
+<option value="OANDA:XAUUSD">Gold</option>
+<option value="BINANCE:BTCUSDT">Bitcoin</option>
+</select>
+<iframe id="chart" src="https://www.tradingview.com/widgetembed/?symbol=FX:EURUSD&interval=15"></iframe>
+</div>
+<div class="card">
+<h2>AI Trade Analyzer</h2>
+<input id="trend" placeholder="Trend (up / down)" />
+<input id="liquidity" placeholder="Liquidity taken? yes/no" />
+<input id="fvg" placeholder="FVG present? yes/no" />
+<button onclick="analyzeTrade()">Analyze</button>
+<div class="ai" id="result">AI result will appear here</div>
+</div>
+</div>
+<div class="row">
+<div class="card">
+<h2>Trading Journal</h2>
+<textarea placeholder="Write your analysis..."></textarea>
+</div>
+<div class="card">
+<h2>Create Signal</h2>
+<input placeholder="Pair" />
+<input placeholder="Entry" />
+<input placeholder="Take Profit" />
+<input placeholder="Stop Loss" />
+<button>Create Signal</button>
+</div>
+<div class="card">
+<h2>Sessions</h2>
+<ul>
+<li>Asia</li>
+<li>London</li>
+<li>New York</li>
+</ul>
+</div>
+</div>
+</div>
+<footer>
+<p>Enjoy Trading AI © 2026</p>
+</footer>
+</div>
+<script>
+function changePair(){
+var pair=document.getElementById('pair').value;
+document.getElementById('chart').src="https://www.tradingview.com/widgetembed/?symbol="+pair+"&interval=15";
+}
+function analyzeTrade(){
+var trend=document.getElementById('trend').value.toLowerCase();
+var liq=document.getElementById('liquidity').value.toLowerCase();
+var fvg=document.getElementById('fvg').value.toLowerCase();
+var result="";
+if(trend==='up' && liq==='yes' && fvg==='yes') result='AI Suggestion: Possible BUY setup (SMC confirmation)';
+else if(trend==='down' && liq==='yes' && fvg==='yes') result='AI Suggestion: Possible SELL setup (SMC confirmation)';
+else result='AI: Wait for better setup / confirmation';
+document.getElementById('result').innerText=result;
+}
+</script>
+</body>
+</html>
